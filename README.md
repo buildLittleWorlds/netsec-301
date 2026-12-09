@@ -12,7 +12,7 @@ A 15-week, 3-credit course in networking, security, and IT administration built 
 | `scripts/whoami-server.py` | Header-echo web server for Week 13 | Tested locally |
 | `scripts/tailnet-health.sh` | Health check for Week 14 | Logic tested with stand-in commands; not yet run on a Pi |
 | `reference/tailscale-youtube-catalogue.md` | Verified video IDs and titles | Verified 2026-11-29 |
-| `reference/pi-lab-current-setup.md` | The instructor's notes on the Pi as actually built (Ubuntu Server, firewall, open decisions; private details replaced with placeholders) | As of 2026-12-04 |
+| `reference/pi-lab-current-setup.md` | The instructor's notes on the Pi as actually built (Ubuntu Server, firewall, open decisions; private details replaced with placeholders) | As of 2026-12-04; decision note added 2026-12-09 |
 
 Links, commands, and plan limits were checked against Tailscale's documentation on 2026-11-29. The labs have not yet been run end to end on the six-device kit; the first pass through the course is that test.
 
