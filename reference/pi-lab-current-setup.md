@@ -41,7 +41,7 @@ Check the Pi's host key fingerprint against the one recorded in your own notes o
 
 ## Logs
 
-Nothing is forwarded yet. `/etc/rsyslog.d/` holds only Ubuntu's defaults. The planned `logs` VM on MXZ doesn't exist yet. When it does, the Pi will need a forwarding rule pointing at it, plus a route the VM can actually be reached on from 192.168.1.x.
+Nothing is forwarded yet. `/etc/rsyslog.d/` holds only Ubuntu's defaults. The planned `logs` VM doesn't exist yet (since 2026-12-05 it is planned for the lab network, not MXZ). When it does, the Pi will need a forwarding rule pointing at it, plus a route the VM can actually be reached on from 192.168.1.x.
 
 ## Open decision: a practice target on the family network
 
@@ -51,6 +51,8 @@ The lab rule is that vulnerable machines never sit on the household network. Tod
 2. Build a separate lab network: a small dedicated router or switch (about $30–60) so the Pi gets its own subnet that can't reach family devices.
 3. Use the EXOS router's guest or isolation features, if its wired ports support them (needs the router admin login).
 4. Move it back to the MXZ cable in the office.
+
+**Update 2026-12-09.** Option 2 was chosen on 2026-12-05, as an OPNsense VM with a lab VLAN behind the home router (not built yet). Also, because the course makes the Pi the tailnet's subnet router and exit node, the Pi itself stays a non-target for the whole course; practice targets go on VMs in the lab VLAN or a separate device. See `CONTEXT.md` and `appendices/lab-safety.md`, rule 7.
 
 ## Nice-to-haves still open
 

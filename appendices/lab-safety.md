@@ -9,7 +9,8 @@ Several labs change how you reach a device. Each such lab opens with a recovery 
 3. **One change at a time.** Commit the working configuration to Git before each change so you can revert in one step.
 4. **Back up first.** Take a VPS snapshot and copy the Pi's configuration off the device before Weeks 6, 8, 9, 11, and 15.
 5. **Run reauthentication at the device's own keyboard.** `tailscale up --force-reauth` and `tailscale logout` drop remote sessions until you sign in again on that machine.
-6. **No deliberately vulnerable machine on the household network.** A practice target (a privilege-escalation box, a vulnerable web app, a honeypot such as Cowrie) belongs on a network that cannot reach family devices. The Pi as built in this course is hardened and runs nothing vulnerable, so it may stay on the home LAN. See the open decision below before adding any practice target to it.
+6. **No deliberately vulnerable machine on the household network.** A practice target (a privilege-escalation box, a vulnerable web app, a honeypot such as Cowrie) belongs on a network that cannot reach family devices. The Pi as built in this course is hardened and runs nothing vulnerable, so it may stay on the home LAN. See "Where a practice target can live" below before adding any practice target to it.
+7. **A gateway is never a target.** A device that is a subnet router or an exit node (the Pi from Weeks 8 and 10) never runs anything deliberately vulnerable. A subnet route leads straight into your home LAN, around any lab firewall, and an exit node sees all the traffic you send through it. Put practice targets on a separate device or VM.
 
 ## Recovery paths by device
 
@@ -48,13 +49,15 @@ Several labs change how you reach a device. Each such lab opens with a recovery 
 3. Protect institutional accounts with multi-factor authentication and a password used nowhere else.
 4. If you are locked out, ask IT two questions: were the flagged entries successful sign-ins or failed attempts, and what public addresses did they come from? Compare those addresses with your exit nodes' public addresses (`curl https://ifconfig.me` on each) and with any VPN you used that day. Successful sign-ins from an address you cannot account for mean the password is known to someone else; change it and tell IT.
 
-## Open decision: where a practice target can live
+## Where a practice target can live
 
-*Instructor's decision, not yet made.* The Pi is on the household network. Before any practice target goes on it, choose one of these:
+The Pi is on the household network. Before any practice target goes on it, or anywhere at home, there has to be a separate network for it. The usual choices:
 
 1. **Keep the Pi hardened on the home network and add nothing vulnerable** until a separate lab network exists. This needs no purchase and no router access.
-2. **Build a separate lab network.** A small dedicated router (about $30 to $60) gives the Pi its own subnet, provided that router's firewall is set to block traffic from the lab subnet to the home range. Without that rule, NAT alone stops only connections in the other direction.
+2. **Build a separate lab network.** A small dedicated router (about $30 to $60) gives targets their own subnet, provided that router's firewall is set to block traffic from the lab subnet to the home range. Without that rule, NAT alone stops only connections in the other direction. A larger version is a firewall VM such as OPNsense on a hypervisor, behind the home router, with a lab VLAN.
 3. **Use the home router's guest or isolation features,** if its wired ports support them. This needs the router's admin login.
 4. **Move the Pi back to a direct cable from the Windows desktop.** Connection sharing stops household devices from starting connections to the Pi, but the Pi can still reach them through the desktop's NAT, so the isolation runs in one direction only. The Pi also goes offline whenever the desktop sleeps.
 
-Whichever you choose, the subnet router from Week 8 needs rethinking: a target that can be reached through the Pi's subnet route is reachable from the whole tailnet, subject only to the policy.
+*Instructor's choice (2026-12-05):* option 2, an OPNsense VM on a Proxmox host with a lab VLAN. It is not built yet, so option 1 applies until it is.
+
+Whichever you choose, rule 7 still applies: the Pi is this course's subnet router and exit node, so practice targets go on a different device or VM, not on the Pi. A target reachable through the Pi's subnet route is reachable from the whole tailnet, subject only to the policy.
